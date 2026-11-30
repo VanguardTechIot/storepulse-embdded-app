@@ -30,6 +30,7 @@ const uint8_t SENSOR_FAULT_THRESHOLD = 3;
 
 /** @name Device Configuration */
 const char* const FIRMWARE_VERSION = "SP-CON FW 0.1.0";
+const char* const NODE_DEVICE_TYPE = "CONSUMPTION_NODE";
 const unsigned long SAMPLING_INTERVAL_IN_MILLISECONDS = 1000;
 const uint8_t HARDWARE_TIMER_INDEX = 0;
 const uint32_t SAMPLER_STACK_BYTES = 8192;
