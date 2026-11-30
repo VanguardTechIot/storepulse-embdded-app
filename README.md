@@ -150,23 +150,17 @@ const char* const API_KEY = "";
 | `WIFI_SSID` | 2.4 GHz network of the gallery | `Wokwi-GUEST` |
 | `WIFI_PASSWORD` | Network password | Empty |
 | `EDGE_BASE_URL` | `http://<edge computer IP>:5000/api/v1` | `http://host.wokwi.internal:5000/api/v1` |
-| `DEVICE_ID` | Serial number of the IoT device in the REST API | Same |
-| `API_KEY` | Key issued by the Edge API for the node | Same |
+| `DEVICE_ID` | Fixed serial number of the node, for example `SP-SMK-B09`. Change it before building each node | Same |
+| `API_KEY` | `EDGE_NODE_KEY` of the Edge API `.env`, the same in every node | Same |
 
-## Edge provisioning
+## Connecting a new node
 
-Each node is registered once in the Edge API, which returns its API key. The request needs the access token of a gallery administrator and the `id` of the IoT device in the REST API.
+1. Flash the node with its `DEVICE_ID` and the common `API_KEY`, then power it on.
+2. The node authenticates with its `DEVICE_ID` and its type (`NODE_DEVICE_TYPE` in `Config.h`). The Edge API answers `403` and reports it to the REST API as a pending node.
+3. The gallery administrator registers it in a stand from the IoT devices section of the web application.
+4. In the next synchronization (30 s) the Edge API accepts its telemetry.
 
-```bash
-curl -X POST http://127.0.0.1:5000/api/v1/iam/devices \
-  -H "Authorization: Bearer <access token>" \
-  -H "Content-Type: application/json" \
-  -d '{"device_id":"<serial number>","device_type":"SMOKE_NODE","platform_device_id":<device id>}'
-```
-
-Copy the returned `api_key` to `API_KEY` in `include/Secrets.h`. It is only shown once.
-
-For the intrusion node, use `"device_type":"INTRUSION_NODE"`.
+To repeat the registration, remove the device from the web application and power the node on again.
 
 ## Build and upload
 
@@ -180,21 +174,21 @@ pio device monitor
 
 The serial monitor runs at 115200 baud.
 
-For the common area node, use the `common-area-node` environment and register the node in the Edge API with `"device_type":"COMMON_AREA_NODE"`:
+For the common area node, use the `common-area-node` environment:
 
 ```bash
 pio run -e common-area-node
 pio run -e common-area-node -t upload
 ```
 
-For the consumption node, use the `consumption-node` environment and register the node in the Edge API with `"device_type":"CONSUMPTION_NODE"`:
+For the consumption node, use the `consumption-node` environment:
 
 ```bash
 pio run -e consumption-node
 pio run -e consumption-node -t upload
 ```
 
-For the intrusion node, use the `intrusion-node` environment and register the node in the Edge API with `"device_type":"INTRUSION_NODE"`:
+For the intrusion node, use the `intrusion-node` environment:
 
 ```bash
 pio run -e intrusion-node
