@@ -78,7 +78,6 @@ Simulated node only (Wokwi custom chips).
 storepulse-embdded-app/
 ├── platformio.ini
 ├── include/
-│   ├── EdgeGatewayClient.h
 │   └── Secrets.h
 ├── src/
 │   ├── smoke-node/
@@ -122,7 +121,6 @@ storepulse-embdded-app/
         └── yf-s201.chip.c / .json / .wasm
 ```
 
-- `include/EdgeGatewayClient.h`: WiFi connection, node authentication, telemetry delivery and an offline buffer of 20 packets.
 - `src/<node>/Config.h`: pins, thresholds and intervals of each node.
 - `include/Secrets.h`: network and node credentials. It is not versioned.
 - `src/consumption-node/ConsumptionSensor.h`: base class of the water and electricity meters. Each meter accumulates its consumption and asks the node for a report.
