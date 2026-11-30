@@ -4,6 +4,7 @@
  */
 
 #include "EdgeApiGatewayClient.h"
+#include "Config.h"
 #include <HTTPClient.h>
 #include <WiFiClient.h>
 #include <WiFiClientSecure.h>
@@ -24,11 +25,15 @@ EdgeApiGatewayClient::EdgeApiGatewayClient(ConnectivityDriver& transportDriver, 
 bool EdgeApiGatewayClient::authenticate() {
     JsonDocument body;
     body["device_id"] = deviceIdentifier;
+    body["device_type"] = NODE_DEVICE_TYPE;
     String payload;
     serializeJson(body, payload);
 
     const int statusCode = post(AUTHENTICATION_PATH, payload);
     Serial.printf("[EdgeApi] Authentication -> %d\n", statusCode);
+    if (statusCode == 403) {
+        Serial.println(F("[EdgeApi] Node detected: register it in a stand from the web to start sending telemetry"));
+    }
     return statusCode == 200;
 }
 

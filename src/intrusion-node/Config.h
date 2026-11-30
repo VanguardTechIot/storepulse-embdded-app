@@ -42,6 +42,7 @@ const unsigned long INDICATOR_REFRESH_INTERVAL_IN_MILLISECONDS = 500;
 
 /** @name Device Configuration */
 const char* const FIRMWARE_VERSION = "SP-INT FW 0.1.0";
+const char* const NODE_DEVICE_TYPE = "INTRUSION_NODE";
 const unsigned long SAMPLING_INTERVAL_IN_MILLISECONDS = MOTION_SAMPLING_INTERVAL_IN_MILLISECONDS;
 const uint8_t HARDWARE_TIMER_INDEX = 0;
 const uint32_t SAMPLER_STACK_BYTES = 8192;

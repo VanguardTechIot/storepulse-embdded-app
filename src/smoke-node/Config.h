@@ -23,6 +23,7 @@ const char* const TIME_ZONE = "UTC0";
 const char* const NTP_SERVER = "pool.ntp.org";
 
 const char* const FIRMWARE_VERSION = "SP-SMK FW 0.2.0";
+const char* const NODE_DEVICE_TYPE = "SMOKE_NODE";
 const unsigned long SAMPLING_INTERVAL_IN_MILLISECONDS = 1000;
 const uint8_t HARDWARE_TIMER_INDEX = 0;
 const uint32_t SAMPLER_STACK_BYTES = 8192;
