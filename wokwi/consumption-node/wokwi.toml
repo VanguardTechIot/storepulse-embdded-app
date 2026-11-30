@@ -1,0 +1,12 @@
+[wokwi]
+version = 1
+firmware = "../../.pio/build/consumption-node/firmware.factory.bin"
+elf = "../../.pio/build/consumption-node/firmware.elf"
+
+[[chip]]
+name = "yf-s201"
+binary = "yf-s201.chip.wasm"
+
+[[chip]]
+name = "pzem-004t"
+binary = "pzem-004t.chip.wasm"
